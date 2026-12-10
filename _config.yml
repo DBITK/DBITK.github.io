@@ -1,6 +1,9 @@
 # GitHub Pages (Jekyll) settings. The portfolio has no build step; this only
-# keeps repo docs and the counter Worker source off the live site.
+# keeps repo docs, the counter Worker source and the GRSB editor/backend
+# (deployed to Render, never meant to be public here) off the live site.
 exclude:
   - CLAUDE.md
   - docs
   - counter-worker
+  - grsb-backend
+  - render.yaml

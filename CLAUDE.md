@@ -33,10 +33,10 @@ under `grsb/`, plus the Node backend that edits it.
 | `docs/MUSEUM.md` | The museum's design: what an exhibit is, rooms, tour links, roadmap (not served by Pages) |
 | `photo.jpg` | Avatar in the welcome dialog and the `og:image` |
 | `CNAME` | Custom domain for Pages |
-| `_config.yml` | Only excludes `CLAUDE.md` and `counter-worker/` from the published site |
+| `_config.yml` | Excludes `CLAUDE.md`, `docs/`, `counter-worker/`, `grsb-backend/` and `render.yaml` from the published site |
 | `counter-worker/` | Cloudflare Worker behind the visitor counter (not served by Pages) |
 | `grsb/` | **Published** GRSB static site → `derekbartlett.com/grsb/` (not linked from the portfolio) |
-| `grsb-backend/` | Source and Node server for the GRSB site and its content editor, deployed to Render |
+| `grsb-backend/` | Source and Node server for the GRSB site and its content editor, deployed to Render (not served by Pages; never link the editor from a public page) |
 | `render.yaml` | Render blueprint for `grsb-backend` |
 
 ## Portfolio (`index.html`)
