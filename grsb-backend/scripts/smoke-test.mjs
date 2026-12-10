@@ -17,7 +17,7 @@ async function verifyStaticWorker() {
   const checks = [
     ['/', 'Premier Adult Community Band'],
     ['/member.html', 'Leave of Absence Policy'],
-    ['/proposal.html', 'Functional remodel scope'],
+    ['/proposal.html', 'What we ask the board to decide'],
     ['/admin/editor.html', 'Checking backend save support'],
     ['/admin/editor.js', 'Save API is not available'],
     ['/content/site.json', 'ticketUrl']

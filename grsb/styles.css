@@ -364,8 +364,19 @@ h3 { font-size: 1.45rem; }
 .concert-program { background: var(--paper); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px; box-shadow: var(--shadow-sm); }
 .concert-program summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; padding: 12px 24px; font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; color: var(--navy); }
 .concert-program summary::-webkit-details-marker { display: none; }
-.concert-program summary::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--brass); color: var(--navy-deep); font-size: .9rem; letter-spacing: 0; transition: transform .2s ease; }
-.concert-program[open] summary::before { content: "−"; }
+/* plus/minus drawn with two bars so they sit exactly centered (font glyphs don't) */
+.concert-program summary::before {
+  content: ""; flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%;
+  background:
+    linear-gradient(var(--navy-deep), var(--navy-deep)) center / 10px 2px no-repeat,
+    linear-gradient(var(--navy-deep), var(--navy-deep)) center / 2px 10px no-repeat,
+    var(--brass);
+}
+.concert-program[open] summary::before {
+  background:
+    linear-gradient(var(--navy-deep), var(--navy-deep)) center / 10px 2px no-repeat,
+    var(--brass);
+}
 .concert-program summary:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; border-radius: 0 0 12px 12px; }
 .program-count { margin-left: auto; color: var(--ink-soft); font-weight: 500; letter-spacing: .08em; }
 .program-list { list-style: none; margin: 0; padding: 4px 24px 18px; border-top: 1px solid var(--line); }
@@ -403,4 +414,24 @@ p a, .person a { overflow-wrap: anywhere; }
   .header-cta { display: inline-flex; margin-left: auto; margin-right: 6px; padding: 8px 18px; font-size: .9rem; }
   .hero-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
   .hero-meta .stat span { display: block; font-size: .66rem; letter-spacing: .1em; line-height: 1.4; margin-top: 4px; }
+}
+
+/* proposal page: current vs new comparison and the board's decision steps */
+.compare-table { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+.compare-row { display: grid; grid-template-columns: 1fr 1.4fr 1.6fr; gap: 18px; padding: 16px 24px; border-top: 1px solid var(--line); align-items: baseline; }
+.compare-row:first-child { border-top: 0; }
+.compare-row b { font-family: var(--serif); font-size: 1.15rem; color: var(--navy); }
+.compare-row span { color: var(--ink-soft); }
+.compare-row span:last-child { color: var(--ink); font-weight: 500; }
+.compare-head { background: var(--cream); padding-top: 12px; padding-bottom: 12px; }
+.compare-head span { font-size: .76rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; color: var(--brass-deep) !important; }
+.decision-steps { counter-reset: step; list-style: none; display: grid; gap: 14px; }
+.decision-steps li { counter-increment: step; position: relative; padding: 16px 20px 16px 64px; background: rgba(255,255,255,.06); border: 1px solid rgba(200,173,98,.25); border-radius: 12px; color: rgba(247,244,236,.92); }
+.decision-steps li::before { content: counter(step); position: absolute; left: 18px; top: 14px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--brass); color: var(--navy-deep); font-weight: 700; }
+.sources { font-size: .85rem; color: var(--ink-soft); line-height: 1.6; }
+@media (max-width: 860px) {
+  .compare-row { grid-template-columns: 1fr; gap: 4px; padding: 16px 20px; }
+  .compare-head { display: none; }
+  .compare-row span:nth-of-type(1)::before { content: "Now: "; font-weight: 600; color: var(--brass-deep); }
+  .compare-row span:nth-of-type(2)::before { content: "New: "; font-weight: 600; color: var(--navy); }
 }
