@@ -342,3 +342,7 @@ h3 { font-size: 1.45rem; }
   .hero-inner { padding: 80px 24px 90px; }
   .hero-meta { gap: 26px; }
 }
+
+/* home: next concert card (filled from content/concerts.json) */
+.next-concert { max-width: 640px; margin: 0 auto 28px; text-align: left; }
+.next-concert .eyebrow { text-align: center; }

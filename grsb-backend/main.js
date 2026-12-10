@@ -3,7 +3,20 @@ document.addEventListener('DOMContentLoaded', function () {
   initSiteContent();
   initPlayer();
   initConcerts();
+  initDates();
 });
+
+// Keep the footer year and the "years strong" count current without edits.
+function initDates() {
+  var year = new Date().getFullYear();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (el) {
+    el.textContent = year;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-years-since]'), function (el) {
+    var since = parseInt(el.getAttribute('data-years-since'), 10);
+    if (since) el.textContent = year - since;
+  });
+}
 
 function initNav() {
   var toggle = document.querySelector('.nav-toggle');
@@ -91,11 +104,79 @@ function parseLocalDate(value) {
 function initConcerts() {
   var upWrap = document.getElementById('upcoming-list');
   var pastWrap = document.getElementById('past-list');
-  if (!upWrap || !pastWrap) return;
+  var next = document.getElementById('next-concert');
+  if (!(upWrap && pastWrap) && !next) return;
 
   fetchJson('content/concerts.json')
-    .then(function (data) { renderConcerts(data.concerts || []); })
-    .catch(function () { renderConcerts(fallbackConcertsFromTemplate()); });
+    .then(function (data) { return data.concerts || []; })
+    .catch(function () { return fallbackConcertsFromTemplate(); })
+    .then(function (items) {
+      if (upWrap && pastWrap) renderConcerts(items);
+      if (next) renderNextConcert(next, items);
+    });
+}
+
+var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function normalizeConcerts(items) {
+  return (items || []).filter(function (c) { return c && c.date && c.title; }).map(function (c) {
+    return {
+      date: parseLocalDate(c.date),
+      title: c.title,
+      when: c.time || c.when || '',
+      link: c.link || c.href || '',
+      cta: c.cta || 'Details'
+    };
+  });
+}
+
+function startOfToday() {
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return today;
+}
+
+function concertCard(c, past) {
+  var d = c.date;
+  var root = c.link ? document.createElement('a') : document.createElement('div');
+  root.className = 'concert' + (past ? ' is-past' : '');
+  if (c.link) {
+    root.href = c.link;
+    // Only links that leave the site open in a new tab.
+    if (/^https?:/i.test(c.link)) {
+      root.target = '_blank';
+      root.rel = 'noopener';
+    }
+  }
+
+  var date = document.createElement('div');
+  date.className = 'concert-date';
+  date.appendChild(textNode('div', MONTHS[d.getMonth()], 'mon'));
+  date.appendChild(textNode('div', d.getDate(), 'day'));
+  date.appendChild(textNode('div', d.getFullYear(), 'yr'));
+
+  var body = document.createElement('div');
+  body.className = 'concert-body';
+  body.appendChild(textNode('h3', c.title));
+  body.appendChild(textNode('div', c.when, 'when'));
+  body.appendChild(textNode('span', c.link ? c.cta : (past ? 'Program' : 'Details coming soon'), 'tag'));
+
+  root.appendChild(date);
+  root.appendChild(body);
+  return root;
+}
+
+// Home page: show the soonest upcoming concert, or nothing between seasons.
+function renderNextConcert(wrap, items) {
+  var today = startOfToday();
+  var upcoming = normalizeConcerts(items)
+    .filter(function (c) { return c.date >= today; })
+    .sort(function (a, b) { return a.date - b.date; });
+  var slot = document.getElementById('next-concert-card');
+  if (!upcoming.length || !slot) return;
+  clearNode(slot);
+  slot.appendChild(concertCard(upcoming[0], false));
+  wrap.hidden = false;
 }
 
 function renderConcerts(items) {
@@ -105,46 +186,9 @@ function renderConcerts(items) {
   var pe = document.getElementById('past-empty');
   if (!upWrap || !pastWrap) return;
 
-  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  var concerts = (items || []).filter(function (c) { return c && c.date && c.title; }).map(function (c) {
-    return {
-      date: parseLocalDate(c.date),
-      title: c.title,
-      when: c.time || c.when || '',
-      link: c.link || c.href || '',
-      cta: c.cta || 'Details'
-    };
-  });
-
-  function card(c, past) {
-    var d = c.date;
-    var root = c.link ? document.createElement('a') : document.createElement('div');
-    root.className = 'concert' + (past ? ' is-past' : '');
-    if (c.link) {
-      root.href = c.link;
-      root.target = '_blank';
-      root.rel = 'noopener';
-    }
-
-    var date = document.createElement('div');
-    date.className = 'concert-date';
-    date.appendChild(textNode('div', MON[d.getMonth()], 'mon'));
-    date.appendChild(textNode('div', d.getDate(), 'day'));
-    date.appendChild(textNode('div', d.getFullYear(), 'yr'));
-
-    var body = document.createElement('div');
-    body.className = 'concert-body';
-    body.appendChild(textNode('h3', c.title));
-    body.appendChild(textNode('div', c.when, 'when'));
-    body.appendChild(textNode('span', c.link ? c.cta : (past ? 'Program' : 'Details coming soon'), 'tag'));
-
-    root.appendChild(date);
-    root.appendChild(body);
-    return root;
-  }
+  var today = startOfToday();
+  var concerts = normalizeConcerts(items);
+  var card = concertCard;
 
   var upcoming = concerts.filter(function (c) { return c.date >= today; }).sort(function (a, b) { return a.date - b.date; });
   var past = concerts.filter(function (c) { return c.date < today; }).sort(function (a, b) { return b.date - a.date; });

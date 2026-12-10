@@ -1,8 +1,8 @@
 {
   "announcement": {
-    "eyebrow": "Coming Soon, Stand by!",
+    "eyebrow": "Now Playing",
     "title": "The 2026-2027 Concert Season",
-    "body": "Full season information and ticket details arrive later this summer. Be the first to know when the schedule is released.",
+    "body": "Four concerts at Jenison Center for the Arts and Grandville High School. Season tickets are $60 for adults, $40 for seniors and $28 for students.",
     "buttonText": "Concerts & Tickets",
     "buttonLink": "concerts.html"
   },
@@ -14,7 +14,7 @@
     "buttonLink": "support.html"
   },
   "contact": {
-    "phone": "616-336-1554",
+    "phone": "616-349-7750",
     "email": "grsymphonicband@gmail.com",
     "infoEmail": "info@grsymphonicband.org",
     "facebook": "https://facebook.com/grsband",
@@ -22,7 +22,7 @@
   },
   "tickets": {
     "ticketUrl": "https://grsb.simpletix.com",
-    "voucherUrl": "https://www.grsymphonicband.org/uploads/1/3/6/9/13697867/attend-a-live_email_form_25-26.pdf"
+    "voucherUrl": "assets/docs/attend-a-live_email_form_26-27a.pdf"
   },
   "support": {
     "givebutterUrl": "https://givebutter.com/GRSBContributions",

@@ -19,12 +19,12 @@
       <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
       <ul class="nav-links">
         <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="proposal.html">Proposal</a></li>
         <li><a href="concerts.html">Concerts</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="conductor.html">Conductor</a></li>
         <li><a href="auditions.html">Auditions</a></li>
         <li><a href="youth-soloist.html">Youth Soloist</a></li>
+        <li><a href="member.html">Members</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="support.html" class="btn btn--primary">Donate</a></li>
       </ul>
@@ -34,40 +34,31 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-inner">
-      <p class="eyebrow" style="color:var(--brass-light)">Website Remodel Proposal · Grand Rapids, MI</p>
+      <p class="eyebrow" style="color:var(--brass-light)">Premier Adult Community Band · Grand Rapids, MI</p>
       <h1>Where lifelong musicians make <span class="accent">extraordinary music</span></h1>
       <p class="lead">For more than four decades, the Grand Rapids Symphonic Band has brought the finest wind band repertoire to West Michigan audiences, performed by auditioned volunteer musicians who never stopped playing.</p>
       <div class="hero-actions">
-        <a href="proposal.html" class="btn btn--primary">Review the Remodel Proposal</a>
         <a href="concerts.html" class="btn btn--primary">View the Concert Season</a>
         <a href="#listen" class="btn btn--light">Listen to the Band</a>
       </div>
       <div class="hero-meta">
         <div class="stat"><b>1978</b><span>Founded</span></div>
-        <div class="stat"><b>5+</b><span>Concerts / Season</span></div>
-        <div class="stat"><b>47</b><span>Years Strong</span></div>
+        <div class="stat"><b>4</b><span>Concerts / Season</span></div>
+        <div class="stat"><b data-years-since="1978">48</b><span>Years Strong</span></div>
       </div>
-    </div>
-  </section>
-
-  <!-- PROPOSAL SUMMARY -->
-  <section class="section--tight tone-paper">
-    <div class="container proposal-strip">
-      <div>
-        <p class="eyebrow">Proposal Snapshot</p>
-        <h2>A practical replacement for the current aging website</h2>
-        <p class="lead">This remodel keeps the band’s identity and community warmth, while making concerts, donations, auditions, media, and content updates easier for visitors and volunteers.</p>
-      </div>
-      <a href="proposal.html" class="btn btn--ghost">See Scope &amp; Admin Plan</a>
     </div>
   </section>
 
   <!-- ANNOUNCEMENT -->
   <section class="section--tight tone-paper" data-content-section="announcement">
     <div class="container center">
-      <p class="eyebrow" data-content-field="eyebrow">Coming Soon</p>
+      <p class="eyebrow" data-content-field="eyebrow">Now Playing</p>
       <h2 style="margin-bottom:10px" data-content-field="title">The 2026-2027 Concert Season</h2>
-      <p class="lead" style="max-width:640px;margin:0 auto 24px" data-content-field="body">Full season information and ticket details arrive later this summer. Be the first to know when the schedule is released.</p>
+      <p class="lead" style="max-width:640px;margin:0 auto 24px" data-content-field="body">Four concerts at Jenison Center for the Arts and Grandville High School. Season tickets are $60 for adults, $40 for seniors and $28 for students.</p>
+      <div id="next-concert" class="next-concert" hidden>
+        <p class="eyebrow">Next Concert</p>
+        <div id="next-concert-card"></div>
+      </div>
       <a href="concerts.html" class="btn btn--ghost" data-content-field="button">Concerts &amp; Tickets</a>
     </div>
   </section>
@@ -94,7 +85,7 @@
   <!-- CONDUCTOR -->
   <section class="section tone-navy">
     <div class="container grid grid--2" style="align-items:center;gap:48px">
-      <img src="assets/img/barry2025.jpg" alt="Conductor Barry D. Martin" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:var(--radius);box-shadow:var(--shadow-lg)" />
+      <img src="assets/img/barry2025-3x.jpg" alt="Conductor Barry D. Martin" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:var(--radius);box-shadow:var(--shadow-lg)" />
       <div>
         <p class="eyebrow" style="color:var(--brass-light)">Music Director</p>
         <h2>Barry D. Martin</h2>
@@ -183,19 +174,21 @@
           <a href="conductor.html">Our Conductor</a>
           <a href="auditions.html">Auditions</a>
           <a href="youth-soloist.html">Youth Soloist Competition</a>
+          <a href="member.html">Member Page</a>
+          <a href="proposal.html">Website Proposal</a>
         </div>
         <div>
           <h4>Connect</h4>
+          <a href="tel:6163497750">616-349-7750 (text or call)</a>
           <a href="tel:6163361554">616-336-1554</a>
           <a href="mailto:grsymphonicband@gmail.com">grsymphonicband@gmail.com</a>
           <a href="https://facebook.com/grsband" target="_blank" rel="noopener">Facebook</a>
           <a href="support.html">Donate</a>
           <a href="contact.html">Contact Us</a>
-          <a href="https://grsb-backend-9q1r.onrender.com/admin/editor.html" target="_blank" rel="noopener">Admin Editor</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Grand Rapids Symphonic Band · PO Box 3571, Grand Rapids, MI 49501</span>
+        <span>© <span data-year>2026</span> Grand Rapids Symphonic Band · PO Box 3571, Grand Rapids, MI 49501</span>
         <span>Premier Adult Community Band · West Michigan</span>
       </div>
     </div>

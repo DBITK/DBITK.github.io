@@ -34,6 +34,34 @@
       "time": "Sunday · 3:00 PM",
       "cta": "View Program",
       "link": "https://www.grsymphonicband.org/uploads/1/3/6/9/13697867/05_may_program.pdf"
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Winds & Voices of Christmas",
+      "time": "Saturday · 7:00 PM · Jenison Center for the Arts · with the GR Chorus of Sweet Adelines",
+      "cta": "Get Tickets",
+      "link": "https://jca.ludus.com/200539615"
+    },
+    {
+      "date": "2027-02-13",
+      "title": "Winter Fanfare",
+      "time": "Saturday · 7:00 PM · Jenison Center for the Arts",
+      "cta": "Ticket Info",
+      "link": "concerts.html#tickets"
+    },
+    {
+      "date": "2027-03-21",
+      "title": "Brass, Steam & Song",
+      "time": "Sunday · 3:00 PM · Grandville High School",
+      "cta": "Get Tickets",
+      "link": "https://grsb.simpletix.com"
+    },
+    {
+      "date": "2027-05-16",
+      "title": "Prelude to Summer",
+      "time": "Sunday · 3:00 PM · Grandville High School",
+      "cta": "Get Tickets",
+      "link": "https://grsb.simpletix.com"
     }
   ]
 }
