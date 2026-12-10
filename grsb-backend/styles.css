@@ -87,9 +87,15 @@ h3 { font-size: 1.45rem; }
 /* ---------- Header / Nav ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid var(--line);
+}
+/* The blur lives on a pseudo-element: backdrop-filter on the header itself
+   would trap the fixed mobile menu inside the header, and the closed menu
+   would then widen every page on phones. */
+.site-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
   background: rgba(255, 253, 249, 0.96);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
 }
 .nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; max-width: var(--maxw); margin: 0 auto; }
 .brand { display: flex; align-items: center; gap: 14px; }
