@@ -12,9 +12,12 @@ function initDates() {
   Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (el) {
     el.textContent = year;
   });
+  // Counts concert seasons, which start each fall: the 1978-79 season is
+  // the first, so 2026-27 is the 49th.
+  var seasonStart = new Date().getMonth() >= 7 ? year : year - 1;
   Array.prototype.forEach.call(document.querySelectorAll('[data-years-since]'), function (el) {
     var since = parseInt(el.getAttribute('data-years-since'), 10);
-    if (since) el.textContent = year - since;
+    if (since) el.textContent = seasonStart - since + 1;
   });
 }
 
