@@ -46,7 +46,21 @@
 
   <section class="section tone-paper">
     <div class="container" style="max-width:820px">
-      <div class="grid grid--3" style="margin-bottom:40px">
+      <div class="prose" style="margin:0 auto">
+        <p class="eyebrow" id="calendar">Schedule</p>
+        <div class="divider divider--left"></div>
+        <h2 style="margin-top:0">Member Calendar</h2>
+        <p>Rehearsals, concerts and other band dates. On a phone the calendar shows as a list of upcoming events.</p>
+      </div>
+
+      <!-- Google Calendar: month view on wide screens, agenda list on phones (see .member-calendar in styles.css) -->
+      <div class="member-calendar">
+        <iframe class="cal-month" title="GRSB member calendar, month view" loading="lazy" src="https://www.google.com/calendar/embed?src=oe9ma9s4uovt90mr3neo5dt0v8%40group.calendar.google.com&amp;ctz=America%2FNew_York&amp;showTitle=0&amp;showPrint=0&amp;showCalendars=0&amp;mode=MONTH"></iframe>
+        <iframe class="cal-agenda" title="GRSB member calendar, upcoming events" loading="lazy" src="https://www.google.com/calendar/embed?src=oe9ma9s4uovt90mr3neo5dt0v8%40group.calendar.google.com&amp;ctz=America%2FNew_York&amp;showTitle=0&amp;showPrint=0&amp;showCalendars=0&amp;showTabs=0&amp;mode=AGENDA"></iframe>
+      </div>
+      <p class="center" style="margin-top:14px;font-size:.92rem"><a href="https://calendar.google.com/calendar/embed?src=oe9ma9s4uovt90mr3neo5dt0v8%40group.calendar.google.com&amp;ctz=America%2FNew_York" target="_blank" rel="noopener">Open the calendar in Google Calendar</a></p>
+
+      <div class="grid grid--3" style="margin:48px 0 40px">
         <a class="card center" href="#attire"><h3 style="color:var(--brass-deep);font-size:1.15rem">Concert Attire</h3><p style="color:var(--ink-soft);margin-top:6px;font-size:.95rem">What to wear on stage</p></a>
         <a class="card center" href="#attendance"><h3 style="color:var(--brass-deep);font-size:1.15rem">Attendance</h3><p style="color:var(--ink-soft);margin-top:6px;font-size:.95rem">Rehearsals and absences</p></a>
         <a class="card center" href="#leave"><h3 style="color:var(--brass-deep);font-size:1.15rem">Leave of Absence</h3><p style="color:var(--ink-soft);margin-top:6px;font-size:.95rem">Taking a season off</p></a>

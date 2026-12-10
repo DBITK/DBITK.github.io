@@ -435,3 +435,13 @@ p a, .person a { overflow-wrap: anywhere; }
   .compare-row span:nth-of-type(1)::before { content: "Now: "; font-weight: 600; color: var(--brass-deep); }
   .compare-row span:nth-of-type(2)::before { content: "New: "; font-weight: 600; color: var(--navy); }
 }
+
+/* member page: embedded Google Calendar */
+.member-calendar { margin-top: 24px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+.member-calendar iframe { display: block; width: 100%; border: 0; }
+.member-calendar .cal-month { height: 620px; }
+.member-calendar .cal-agenda { display: none; height: 520px; }
+@media (max-width: 860px) {
+  .member-calendar .cal-month { display: none; }
+  .member-calendar .cal-agenda { display: block; }
+}
