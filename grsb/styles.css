@@ -33,6 +33,9 @@
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* The closed mobile menu sits off-screen to the right; clip keeps it from
+   adding a sideways scroll without breaking the sticky header. */
+html, body { overflow-x: clip; }
 body {
   font-family: var(--sans);
   color: var(--ink);
@@ -84,9 +87,15 @@ h3 { font-size: 1.45rem; }
 /* ---------- Header / Nav ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid var(--line);
+}
+/* The blur lives on a pseudo-element: backdrop-filter on the header itself
+   would trap the fixed mobile menu inside the header, and the closed menu
+   would then widen every page on phones. */
+.site-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
   background: rgba(255, 253, 249, 0.96);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
 }
 .nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; max-width: var(--maxw); margin: 0 auto; }
 .brand { display: flex; align-items: center; gap: 14px; }
@@ -102,6 +111,7 @@ h3 { font-size: 1.45rem; }
 .nav-links .btn { padding: 9px 18px; margin-left: 6px; }
 .nav-links .btn:hover { color: var(--navy-deep); }
 
+.header-cta { display: none; }
 .nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
 .nav-toggle span { display: block; width: 26px; height: 2px; background: var(--navy); margin: 5px 0; transition: .3s; }
 
@@ -341,4 +351,56 @@ h3 { font-size: 1.45rem; }
   .section { padding: 60px 0; }
   .hero-inner { padding: 80px 24px 90px; }
   .hero-meta { gap: 26px; }
+}
+
+/* home: next concert card (filled from content/concerts.json) */
+.next-concert { max-width: 640px; margin: 0 auto 28px; text-align: left; }
+.next-concert .eyebrow { text-align: center; }
+
+/* concert programs (from the "program" text in content/concerts.json) */
+.concert-group { display: flex; flex-direction: column; }
+.concert-group .concert { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.concert-group .concert:hover { transform: none; }
+.concert-program { background: var(--paper); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px; box-shadow: var(--shadow-sm); }
+.concert-program summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; padding: 12px 24px; font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; color: var(--navy); }
+.concert-program summary::-webkit-details-marker { display: none; }
+.concert-program summary::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--brass); color: var(--navy-deep); font-size: .9rem; letter-spacing: 0; transition: transform .2s ease; }
+.concert-program[open] summary::before { content: "−"; }
+.concert-program summary:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; border-radius: 0 0 12px 12px; }
+.program-count { margin-left: auto; color: var(--ink-soft); font-weight: 500; letter-spacing: .08em; }
+.program-list { list-style: none; margin: 0; padding: 4px 24px 18px; border-top: 1px solid var(--line); }
+.program-list > li { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.program-list > li:last-child { border-bottom: 0; }
+.program-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.program-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.program-composer { color: var(--ink-soft); font-size: .92rem; text-align: right; white-space: nowrap; }
+.program-note { font-size: .76rem; text-transform: uppercase; letter-spacing: .1em; color: var(--brass-deep); font-weight: 600; margin-top: 2px; }
+.program-movements { list-style: none; margin: 6px 0 0 14px; padding-left: 12px; border-left: 2px solid var(--line); color: var(--ink-soft); font-size: .92rem; line-height: 1.6; }
+.program-intermission { text-align: center; font-size: .74rem; text-transform: uppercase; letter-spacing: .3em; color: var(--brass-deep); font-weight: 600; border-bottom: 1px dashed var(--line); }
+.concert-group.is-past .concert-program { opacity: .8; }
+@media (max-width: 860px) {
+  .program-row { flex-direction: column; gap: 0; }
+  .program-composer { text-align: left; white-space: normal; }
+}
+
+/* header submenus (About, Join): open on hover or keyboard focus */
+[id] { scroll-margin-top: 90px; }
+.has-sub { position: relative; }
+.has-sub > a::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); opacity: .6; }
+.sub-menu { position: absolute; top: 100%; left: 0; min-width: 190px; list-style: none; padding: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
+.has-sub:hover > .sub-menu, .has-sub:focus-within > .sub-menu { opacity: 1; visibility: visible; transform: none; }
+.nav-links .sub-menu a { display: block; white-space: nowrap; }
+
+/* small phones: long e-mail addresses wrap, contact links are easy to tap */
+p a, .person a { overflow-wrap: anywhere; }
+.roster .person a { display: inline-block; padding: 6px 0; }
+@media (max-width: 860px) {
+  .nav-links { overflow-y: auto; }
+  .nav-links li { width: 100%; }
+  .has-sub > a::after { display: none; }
+  .sub-menu { position: static; opacity: 1; visibility: visible; transform: none; background: none; border: 0; box-shadow: none; padding: 0 0 6px 14px; min-width: 0; }
+  .nav-links .sub-menu a { color: rgba(247,244,236,.75); font-size: .95rem; padding: 8px 14px; }
+  .header-cta { display: inline-flex; margin-left: auto; margin-right: 6px; padding: 8px 18px; font-size: .9rem; }
+  .hero-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+  .hero-meta .stat span { display: block; font-size: .66rem; letter-spacing: .1em; line-height: 1.4; margin-top: 4px; }
 }

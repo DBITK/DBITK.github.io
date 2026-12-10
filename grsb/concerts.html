@@ -15,24 +15,33 @@
       <a href="index.html" class="brand">
         <img src="assets/img/grsblogo.png" alt="Grand Rapids Symphonic Band" />
       </a>
+      <a href="concerts.html#tickets" class="btn btn--primary header-cta">Tickets</a>
       <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
       <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="proposal.html">Proposal</a></li>
-        <li><a href="concerts.html" class="active">Concerts</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="conductor.html">Conductor</a></li>
-        <li><a href="auditions.html">Auditions</a></li>
-        <li><a href="youth-soloist.html">Youth Soloist</a></li>
+        <li><a href="concerts.html" class="active" aria-current="page">Concerts &amp; Tickets</a></li>
+        <li class="has-sub"><a href="about.html">About</a>
+          <ul class="sub-menu">
+            <li><a href="about.html">The Band</a></li>
+            <li><a href="conductor.html">Our Conductor</a></li>
+          </ul>
+        </li>
+        <li class="has-sub"><a href="auditions.html">Join</a>
+          <ul class="sub-menu">
+            <li><a href="auditions.html">Auditions</a></li>
+            <li><a href="youth-soloist.html">Youth Soloist</a></li>
+            <li><a href="member.html">Member Page</a></li>
+          </ul>
+        </li>
+        <li><a href="support.html">Support</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a href="support.html" class="btn btn--primary">Donate</a></li>
+        <li><a href="concerts.html#tickets" class="btn btn--primary">Get Tickets</a></li>
       </ul>
     </nav>
   </header>
 
   <section class="page-banner">
     <h1>Concerts &amp; Tickets</h1>
-    <p>All performances at Grandville High School Auditorium</p>
+    <p>The 2026–2027 season at Jenison Center for the Arts and Grandville High School</p>
   </section>
 
   <!-- Upcoming -->
@@ -47,7 +56,7 @@
       <div id="upcoming-empty" class="concert-empty" style="display:none">
         <p class="eyebrow" style="justify-content:center">Stay tuned</p>
         <h3 style="margin-bottom:8px">No upcoming concerts scheduled yet</h3>
-        <p style="color:var(--ink-soft);max-width:520px;margin:0 auto">The 2026-2027 season will be announced later this summer. Check back soon, or follow us on <a href="https://facebook.com/grsband" target="_blank" rel="noopener">Facebook</a> for the reveal.</p>
+        <p style="color:var(--ink-soft);max-width:520px;margin:0 auto">The next season will be announced soon. Check back, or follow us on <a href="https://facebook.com/grsband" target="_blank" rel="noopener">Facebook</a> for the reveal.</p>
       </div>
     </div>
   </section>
@@ -65,7 +74,7 @@
       <p id="past-empty" class="center" style="display:none;color:var(--ink-soft)">No past concerts to show yet.</p>
 
       <div class="center" style="margin-top:36px">
-        <p style="color:var(--ink-soft)"><strong>Venue:</strong> Grandville High School Auditorium · 4700 Canal Ave SW · Grandville, MI 49418</p>
+        <p style="color:var(--ink-soft)"><strong>Venues:</strong> Jenison Center for the Arts (reserved seating) · Grandville High School Auditorium, 4700 Canal Ave SW, Grandville, MI 49418 (general admission)</p>
       </div>
     </div>
   </section>
@@ -78,17 +87,30 @@
     <div class="concert-item" data-date="2026-02-15" data-title="Melodies of the Heart" data-when="Sunday · 3:00 PM" data-href="https://www.grsymphonicband.org/uploads/1/3/6/9/13697867/feb_program_2026.pdf" data-cta="View Program"></div>
     <div class="concert-item" data-date="2026-03-22" data-title="Broadway Showstoppers" data-when="Sunday · 3:00 PM" data-href="https://www.grsymphonicband.org/uploads/1/3/6/9/13697867/march_2026_program.pdf" data-cta="View Program"></div>
     <div class="concert-item" data-date="2026-05-17" data-title="America the Beautiful" data-when="Sunday · 3:00 PM" data-href="https://www.grsymphonicband.org/uploads/1/3/6/9/13697867/05_may_program.pdf" data-cta="View Program"></div>
+    <div class="concert-item" data-date="2026-10-18" data-title="Fall into the Stars" data-when="Sunday · 3:00 PM · Grandville High School"></div>
+    <div class="concert-item" data-date="2026-12-19" data-title="Winds &amp; Voices of Christmas" data-when="Saturday · 7:00 PM · Jenison Center for the Arts · with the GR Chorus of Sweet Adelines" data-href="https://jca.ludus.com/200539615" data-cta="Get Tickets"></div>
+    <div class="concert-item" data-date="2027-02-13" data-title="Winter Fanfare" data-when="Saturday · 7:00 PM · Jenison Center for the Arts" data-href="concerts.html#tickets" data-cta="Ticket Info"></div>
+    <div class="concert-item" data-date="2027-03-21" data-title="Brass, Steam &amp; Song" data-when="Sunday · 3:00 PM · Grandville High School" data-href="https://grsb.simpletix.com" data-cta="Get Tickets"></div>
+    <div class="concert-item" data-date="2027-05-16" data-title="Prelude to Summer" data-when="Sunday · 3:00 PM · Grandville High School" data-href="https://grsb.simpletix.com" data-cta="Get Tickets"></div>
   </template>
 
   <!-- Tickets -->
-  <section class="section tone-paper">
+  <section class="section tone-paper" id="tickets">
     <div class="container">
       <div class="center" style="margin-bottom:40px">
         <p class="eyebrow">Tickets</p>
         <div class="divider"></div>
         <h2>Reserve your seats</h2>
-        <a href="https://grsb.simpletix.com" target="_blank" rel="noopener" class="btn btn--primary" style="margin-top:18px">Order Tickets Online</a>
-        <p style="color:var(--ink-soft);margin-top:16px;max-width:600px;margin-left:auto;margin-right:auto">Tickets are always available at the door or by contacting us at 616-336-1554 or grsymphonicband@gmail.com. We accept cash, checks, Visa, Mastercard, Discover, and debit cards, and you can pre-order via PayPal or credit card.</p>
+        <div class="hero-actions" style="margin-top:18px">
+          <a href="https://grsb.simpletix.com" target="_blank" rel="noopener" class="btn btn--primary">Grandville Concerts &amp; Season Tickets</a>
+          <a href="https://jca.ludus.com/200539615" target="_blank" rel="noopener" class="btn btn--ghost">Jenison Concerts</a>
+        </div>
+        <p style="color:var(--ink-soft);margin-top:16px;max-width:600px;margin-left:auto;margin-right:auto">Tickets are always available at the door, or contact us at 616-349-7750 (text or call), 616-336-1554 or grsymphonicband@gmail.com. We accept cash, checks, Visa, Mastercard, Discover, and debit cards, and you can pre-order via PayPal, credit card, or Venmo.</p>
+      </div>
+
+      <div class="card" style="max-width:780px;margin:0 auto 28px">
+        <h3 style="color:var(--brass-deep)">Jenison concerts have reserved seating</h3>
+        <p style="color:var(--ink-soft);margin-top:8px">The December 19 and February 13 concerts are at Jenison Center for the Arts, and tickets for them must be purchased on the Jenison ticket page. Season ticket holders: use the code on the back of your ticket to reserve your seats online, or show your ticket at the Jenison box office on the day of the concert. Online it will look like you are buying another ticket, but once you apply the code the cost is free.</p>
       </div>
 
       <div class="price-table" style="max-width:780px;margin:0 auto">
@@ -97,8 +119,7 @@
           <div class="price-row"><span>Adults</span><span>$15</span></div>
           <div class="price-row"><span>Seniors</span><span>$10</span></div>
           <div class="price-row"><span>Students</span><span>$7</span></div>
-          <div class="price-row"><span>Family Plan (up to 6)</span><span>$40</span></div>
-          <p class="price-note">Family plan available only at the door, day of concert.</p>
+          <p class="price-note">December 19 Christmas concert: Adults $20, Seniors &amp; Students $15.</p>
         </div>
         <div class="price-card">
           <h3>Season Tickets</h3>
@@ -117,8 +138,8 @@
       <div class="callout">
         <p class="eyebrow" style="color:var(--brass-light)">Students Attend Free</p>
         <h2>"Attend-a-Live" Voucher Program</h2>
-        <p>Students and their families are admitted free of charge. Vouchers may be used for any concert all season long, open to public, private, home-school, college, and private-lesson students. Print as many as you need; your voucher is your ticket.</p>
-        <a href="https://www.grsymphonicband.org/uploads/1/3/6/9/13697867/attend-a-live_email_form_25-26.pdf" target="_blank" rel="noopener" class="btn btn--primary">Get Printable Vouchers</a>
+        <p>Students and their families are admitted free of charge, open to public, private, home-school, college, and private-lesson students. Your voucher is your ticket to the Grandville High School concerts; for the February concert at Jenison, bring your form to the Jenison box office and use its code for free reserved seats. Vouchers are not valid for the December Christmas concert, a collaboration with the Sweet Adelines. Print as many as you need.</p>
+        <a href="assets/docs/attend-a-live_email_form_26-27a.pdf" target="_blank" rel="noopener" class="btn btn--primary">Get Printable Vouchers</a>
       </div>
     </div>
   </section>
@@ -137,9 +158,12 @@
           <a href="conductor.html">Our Conductor</a>
           <a href="auditions.html">Auditions</a>
           <a href="youth-soloist.html">Youth Soloist Competition</a>
+          <a href="member.html">Member Page</a>
+          <a href="proposal.html">Website Proposal</a>
         </div>
         <div>
           <h4>Connect</h4>
+          <a href="tel:6163497750">616-349-7750 (text or call)</a>
           <a href="tel:6163361554">616-336-1554</a>
           <a href="mailto:grsymphonicband@gmail.com">grsymphonicband@gmail.com</a>
           <a href="https://facebook.com/grsband" target="_blank" rel="noopener">Facebook</a>
@@ -148,7 +172,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Grand Rapids Symphonic Band · PO Box 3571, Grand Rapids, MI 49501</span>
+        <span>© <span data-year>2026</span> Grand Rapids Symphonic Band · PO Box 3571, Grand Rapids, MI 49501</span>
         <span>Premier Adult Community Band · West Michigan</span>
       </div>
     </div>

@@ -15,7 +15,8 @@ async function verifyStaticWorker() {
   await import(`../build-static.mjs?smoke=${Date.now()}`);
   const mod = await import(`../dist/server/index.js?smoke=${Date.now()}`);
   const checks = [
-    ['/', 'Website Remodel Proposal'],
+    ['/', 'Premier Adult Community Band'],
+    ['/member.html', 'Leave of Absence Policy'],
     ['/proposal.html', 'Functional remodel scope'],
     ['/admin/editor.html', 'Checking backend save support'],
     ['/admin/editor.js', 'Save API is not available'],
