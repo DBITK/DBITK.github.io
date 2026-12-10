@@ -404,3 +404,23 @@ p a, .person a { overflow-wrap: anywhere; }
   .hero-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
   .hero-meta .stat span { display: block; font-size: .66rem; letter-spacing: .1em; line-height: 1.4; margin-top: 4px; }
 }
+
+/* proposal page: current vs new comparison and the board's decision steps */
+.compare-table { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+.compare-row { display: grid; grid-template-columns: 1fr 1.4fr 1.6fr; gap: 18px; padding: 16px 24px; border-top: 1px solid var(--line); align-items: baseline; }
+.compare-row:first-child { border-top: 0; }
+.compare-row b { font-family: var(--serif); font-size: 1.15rem; color: var(--navy); }
+.compare-row span { color: var(--ink-soft); }
+.compare-row span:last-child { color: var(--ink); font-weight: 500; }
+.compare-head { background: var(--cream); padding-top: 12px; padding-bottom: 12px; }
+.compare-head span { font-size: .76rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; color: var(--brass-deep) !important; }
+.decision-steps { counter-reset: step; list-style: none; display: grid; gap: 14px; }
+.decision-steps li { counter-increment: step; position: relative; padding: 16px 20px 16px 64px; background: rgba(255,255,255,.06); border: 1px solid rgba(200,173,98,.25); border-radius: 12px; color: rgba(247,244,236,.92); }
+.decision-steps li::before { content: counter(step); position: absolute; left: 18px; top: 14px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--brass); color: var(--navy-deep); font-weight: 700; }
+.sources { font-size: .85rem; color: var(--ink-soft); line-height: 1.6; }
+@media (max-width: 860px) {
+  .compare-row { grid-template-columns: 1fr; gap: 4px; padding: 16px 20px; }
+  .compare-head { display: none; }
+  .compare-row span:nth-of-type(1)::before { content: "Now: "; font-weight: 600; color: var(--brass-deep); }
+  .compare-row span:nth-of-type(2)::before { content: "New: "; font-weight: 600; color: var(--navy); }
+}
