@@ -342,6 +342,9 @@ function wirePlayer(root) {
   var seeking = false;
   var lastVol = 1;
   var triedRemote = false;
+  // True from a tap on play until a pause, so a source that fails over to
+  // the remote copy keeps playing instead of needing a second tap.
+  var wantPlay = false;
 
   function fmt(t) {
     if (!isFinite(t) || t < 0) t = 0;
@@ -349,8 +352,24 @@ function wirePlayer(root) {
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
-  function play() { audio.play().catch(function () {}); }
-  function pause() { audio.pause(); }
+  function play() { wantPlay = true; audio.play().catch(function () {}); }
+  function pause() { wantPlay = false; audio.pause(); }
+
+  // Local copies are optional. Check each one up front and drop the ones
+  // that are missing, so the first tap goes straight to a file that exists.
+  items.forEach(function (li, n) {
+    var local = li.getAttribute('data-src');
+    if (!local || !li.getAttribute('data-remote')) return;
+    fetch(local, { method: 'HEAD' }).then(function (res) {
+      if (!res.ok) throw new Error('missing');
+    }).catch(function () {
+      li.setAttribute('data-src', '');
+      if (n === index && audio.paused && !audio.currentTime) {
+        audio.src = li.getAttribute('data-remote');
+        if (wantPlay) play();
+      }
+    });
+  });
 
   function load(i, autoplay) {
     index = (i + items.length) % items.length;
@@ -374,10 +393,9 @@ function wirePlayer(root) {
     var remote = li && li.getAttribute('data-remote');
     if (!triedRemote && remote && audio.src !== remote) {
       triedRemote = true;
-      var wasPlaying = !audio.paused;
       audio.src = remote;
       audio.load();
-      if (wasPlaying) play();
+      if (wantPlay) play();
     }
   });
 
