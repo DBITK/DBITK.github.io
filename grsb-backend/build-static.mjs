@@ -10,7 +10,7 @@ const entries = [
   'assets/fonts',
   'assets/uploads',
   'assets/img/barry2025.jpg',
-  'assets/img/barry2025-3x.jpg',
+  'assets/img/barry-martin.jpg',
   'assets/docs',
   'assets/img/donate-qr.png',
   'assets/img/facebookGRSBgroup.jpg',
