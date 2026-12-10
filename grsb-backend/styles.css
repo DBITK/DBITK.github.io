@@ -33,6 +33,9 @@
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* The closed mobile menu sits off-screen to the right; clip keeps it from
+   adding a sideways scroll without breaking the sticky header. */
+html, body { overflow-x: clip; }
 body {
   font-family: var(--sans);
   color: var(--ink);
@@ -102,6 +105,7 @@ h3 { font-size: 1.45rem; }
 .nav-links .btn { padding: 9px 18px; margin-left: 6px; }
 .nav-links .btn:hover { color: var(--navy-deep); }
 
+.header-cta { display: none; }
 .nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
 .nav-toggle span { display: block; width: 26px; height: 2px; background: var(--navy); margin: 5px 0; transition: .3s; }
 
@@ -371,4 +375,26 @@ h3 { font-size: 1.45rem; }
 @media (max-width: 860px) {
   .program-row { flex-direction: column; gap: 0; }
   .program-composer { text-align: left; white-space: normal; }
+}
+
+/* header submenus (About, Join): open on hover or keyboard focus */
+[id] { scroll-margin-top: 90px; }
+.has-sub { position: relative; }
+.has-sub > a::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); opacity: .6; }
+.sub-menu { position: absolute; top: 100%; left: 0; min-width: 190px; list-style: none; padding: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
+.has-sub:hover > .sub-menu, .has-sub:focus-within > .sub-menu { opacity: 1; visibility: visible; transform: none; }
+.nav-links .sub-menu a { display: block; white-space: nowrap; }
+
+/* small phones: long e-mail addresses wrap, contact links are easy to tap */
+p a, .person a { overflow-wrap: anywhere; }
+.roster .person a { display: inline-block; padding: 6px 0; }
+@media (max-width: 860px) {
+  .nav-links { overflow-y: auto; }
+  .nav-links li { width: 100%; }
+  .has-sub > a::after { display: none; }
+  .sub-menu { position: static; opacity: 1; visibility: visible; transform: none; background: none; border: 0; box-shadow: none; padding: 0 0 6px 14px; min-width: 0; }
+  .nav-links .sub-menu a { color: rgba(247,244,236,.75); font-size: .95rem; padding: 8px 14px; }
+  .header-cta { display: inline-flex; margin-left: auto; margin-right: 6px; padding: 8px 18px; font-size: .9rem; }
+  .hero-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+  .hero-meta .stat span { display: block; font-size: .66rem; letter-spacing: .1em; line-height: 1.4; margin-top: 4px; }
 }
