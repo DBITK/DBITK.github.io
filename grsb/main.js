@@ -128,9 +128,84 @@ function normalizeConcerts(items) {
       title: c.title,
       when: c.time || c.when || '',
       link: c.link || c.href || '',
-      cta: c.cta || 'Details'
+      cta: c.cta || 'Details',
+      program: parseProgram(c.program)
     };
   });
+}
+
+// A concert program is plain text, one line per piece, so volunteers can
+// type it in the editor:
+//   Title | Composer | Note      (composer and note are optional)
+//   - Movement                    (belongs to the piece above it)
+//   ---                           (intermission)
+function parseProgram(text) {
+  var pieces = [];
+  String(text || '').split(/\r?\n/).forEach(function (raw) {
+    var line = raw.trim();
+    if (!line) return;
+    if (/^(-{3,}|intermission)$/i.test(line)) {
+      pieces.push({ intermission: true });
+      return;
+    }
+    var last = pieces[pieces.length - 1];
+    if (/^[-•]\s+/.test(line) && last && !last.intermission) {
+      last.movements.push(line.replace(/^[-•]\s+/, ''));
+      return;
+    }
+    var parts = line.split('|').map(function (p) { return p.trim(); });
+    pieces.push({ title: parts[0], composer: parts[1] || '', note: parts[2] || '', movements: [] });
+  });
+  return pieces;
+}
+
+function programPanel(program, open) {
+  var details = document.createElement('details');
+  details.className = 'concert-program';
+  if (open) details.open = true;
+  var summary = document.createElement('summary');
+  var count = program.filter(function (p) { return !p.intermission; }).length;
+  summary.appendChild(textNode('span', 'Program'));
+  summary.appendChild(textNode('span', count + (count === 1 ? ' piece' : ' pieces'), 'program-count'));
+  details.appendChild(summary);
+
+  var list = document.createElement('ol');
+  list.className = 'program-list';
+  program.forEach(function (p) {
+    var li = document.createElement('li');
+    if (p.intermission) {
+      li.className = 'program-intermission';
+      li.textContent = 'Intermission';
+      list.appendChild(li);
+      return;
+    }
+    var row = document.createElement('div');
+    row.className = 'program-row';
+    row.appendChild(textNode('span', p.title, 'program-title'));
+    if (p.composer) row.appendChild(textNode('span', p.composer, 'program-composer'));
+    li.appendChild(row);
+    if (p.note) li.appendChild(textNode('div', p.note, 'program-note'));
+    if (p.movements.length) {
+      var mv = document.createElement('ul');
+      mv.className = 'program-movements';
+      p.movements.forEach(function (m) { mv.appendChild(textNode('li', m)); });
+      li.appendChild(mv);
+    }
+    list.appendChild(li);
+  });
+  details.appendChild(list);
+  return details;
+}
+
+// A card plus, when the concert has one, its program underneath.
+function concertEntry(c, past) {
+  var card = concertCard(c, past);
+  if (!c.program.length) return card;
+  var group = document.createElement('div');
+  group.className = 'concert-group' + (past ? ' is-past' : '');
+  group.appendChild(card);
+  group.appendChild(programPanel(c.program, false));
+  return group;
 }
 
 function startOfToday() {
@@ -191,7 +266,7 @@ function renderConcerts(items) {
 
   var today = startOfToday();
   var concerts = normalizeConcerts(items);
-  var card = concertCard;
+  var card = concertEntry;
 
   var upcoming = concerts.filter(function (c) { return c.date >= today; }).sort(function (a, b) { return a.date - b.date; });
   var past = concerts.filter(function (c) { return c.date < today; }).sort(function (a, b) { return b.date - a.date; });

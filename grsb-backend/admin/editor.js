@@ -165,6 +165,9 @@
       fields.appendChild(input('Time / Display Text', concert.time, 'time'));
       fields.appendChild(input('Button Text', concert.cta, 'cta'));
       fields.appendChild(input('Ticket or Program Link', concert.link, 'link', true));
+      var program = textarea('Program (one piece per line: Title | Composer | Note. Start a line with "- " for a movement, or type --- for intermission)', concert.program, 'program', true);
+      program.querySelector('textarea').rows = 8;
+      fields.appendChild(program);
       row.appendChild(fields);
       row.appendChild(removeButton(function () {
         state.concerts.splice(index, 1);

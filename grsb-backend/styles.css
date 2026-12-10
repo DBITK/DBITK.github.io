@@ -346,3 +346,29 @@ h3 { font-size: 1.45rem; }
 /* home: next concert card (filled from content/concerts.json) */
 .next-concert { max-width: 640px; margin: 0 auto 28px; text-align: left; }
 .next-concert .eyebrow { text-align: center; }
+
+/* concert programs (from the "program" text in content/concerts.json) */
+.concert-group { display: flex; flex-direction: column; }
+.concert-group .concert { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.concert-group .concert:hover { transform: none; }
+.concert-program { background: var(--paper); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px; box-shadow: var(--shadow-sm); }
+.concert-program summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; padding: 12px 24px; font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; color: var(--navy); }
+.concert-program summary::-webkit-details-marker { display: none; }
+.concert-program summary::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--brass); color: var(--navy-deep); font-size: .9rem; letter-spacing: 0; transition: transform .2s ease; }
+.concert-program[open] summary::before { content: "−"; }
+.concert-program summary:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; border-radius: 0 0 12px 12px; }
+.program-count { margin-left: auto; color: var(--ink-soft); font-weight: 500; letter-spacing: .08em; }
+.program-list { list-style: none; margin: 0; padding: 4px 24px 18px; border-top: 1px solid var(--line); }
+.program-list > li { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.program-list > li:last-child { border-bottom: 0; }
+.program-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.program-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.program-composer { color: var(--ink-soft); font-size: .92rem; text-align: right; white-space: nowrap; }
+.program-note { font-size: .76rem; text-transform: uppercase; letter-spacing: .1em; color: var(--brass-deep); font-weight: 600; margin-top: 2px; }
+.program-movements { list-style: none; margin: 6px 0 0 14px; padding-left: 12px; border-left: 2px solid var(--line); color: var(--ink-soft); font-size: .92rem; line-height: 1.6; }
+.program-intermission { text-align: center; font-size: .74rem; text-transform: uppercase; letter-spacing: .3em; color: var(--brass-deep); font-weight: 600; border-bottom: 1px dashed var(--line); }
+.concert-group.is-past .concert-program { opacity: .8; }
+@media (max-width: 860px) {
+  .program-row { flex-direction: column; gap: 0; }
+  .program-composer { text-align: left; white-space: normal; }
+}
