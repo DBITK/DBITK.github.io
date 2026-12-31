@@ -34,7 +34,7 @@
 
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; }
 /* The closed mobile menu sits off-screen to the right; clip keeps it from
    adding a sideways scroll without breaking the sticky header. */
 html, body { overflow-x: clip; }
@@ -446,4 +446,36 @@ p a, .person a { overflow-wrap: anywhere; }
 @media (max-width: 860px) {
   .member-calendar .cal-month { display: none; }
   .member-calendar .cal-agenda { display: block; }
+}
+
+/* ---------- Motion ----------
+   Quick, quiet and only for visitors who haven't asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* soft crossfade between pages; older browsers just load the page */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: .2s; }
+
+  /* home headline: once per visit (index.html adds .first-visit) */
+  .first-visit .hero-inner { animation: hero-in .4s ease-out both; }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(8px); } }
+
+  /* concert programs: ease open, and closed where the browser can */
+  .concert-program[open] .program-list { animation: program-in .25s ease-out; }
+  @keyframes program-in { from { opacity: 0; transform: translateY(-6px); } }
+  @supports (interpolate-size: allow-keywords) {
+    .concert-program { interpolate-size: allow-keywords; }
+    .concert-program::details-content {
+      height: 0; overflow: clip;
+      transition: height .25s ease-out, content-visibility .25s allow-discrete;
+    }
+    .concert-program[open]::details-content { height: auto; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+  .btn:hover, .card:hover, .concert:hover { transform: none; }
 }
