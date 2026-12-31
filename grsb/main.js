@@ -207,14 +207,21 @@ function startOfToday() {
   return today;
 }
 
+// Ticket links stop making sense once a concert is over. Links to programs,
+// photos or recordings stay.
+function isTicketLink(c) {
+  return /ticket/i.test(c.cta) || /simpletix\.com|ludus\.com|#tickets/i.test(c.link);
+}
+
 function concertCard(c, past) {
   var d = c.date;
-  var root = c.link ? document.createElement('a') : document.createElement('div');
+  var link = past && isTicketLink(c) ? '' : c.link;
+  var root = link ? document.createElement('a') : document.createElement('div');
   root.className = 'concert' + (past ? ' is-past' : '');
-  if (c.link) {
-    root.href = c.link;
+  if (link) {
+    root.href = link;
     // Only links that leave the site open in a new tab.
-    if (/^https?:/i.test(c.link)) {
+    if (/^https?:/i.test(link)) {
       root.target = '_blank';
       root.rel = 'noopener';
     }
@@ -230,7 +237,7 @@ function concertCard(c, past) {
   body.className = 'concert-body';
   body.appendChild(textNode('h3', c.title));
   body.appendChild(textNode('div', c.when, 'when'));
-  body.appendChild(textNode('span', c.link ? c.cta : (past ? 'Program' : 'Details coming soon'), 'tag'));
+  if (link || !past) body.appendChild(textNode('span', link ? c.cta : 'Details coming soon', 'tag'));
 
   root.appendChild(date);
   root.appendChild(body);
