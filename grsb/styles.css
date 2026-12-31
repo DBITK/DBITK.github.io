@@ -13,7 +13,9 @@
   --brass-light: #c8ad62;  /* light gold (accents on maroon) */
   --brass-deep:  #6d5923;  /* true brand gold (text on light) */
   --cream:       #f7f3ea;
-  --paper:       #fffdf9;
+  --paper:       #fffdf9;  /* cards, header, form fields */
+  --page:        #f8f1e1;  /* eggshell page background */
+  --page-deep:   #efe5d0;  /* alternating sections */
   --ink:         #1c1512;
   --ink-soft:    #5a5048;
   --line:        #e8dfce;
@@ -39,7 +41,7 @@ html, body { overflow-x: clip; }
 body {
   font-family: var(--sans);
   color: var(--ink);
-  background: var(--cream);
+  background: var(--page-deep);
   line-height: 1.7;
   font-size: 17px;
   -webkit-font-smoothing: antialiased;
@@ -202,7 +204,7 @@ h3 { font-size: 1.45rem; }
 .concert-body .tag { display:inline-block; font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; color:var(--brass-deep); font-weight:600; margin-top:6px; }
 
 /* Past concerts: muted but still accessible */
-.concert.is-past { opacity: .66; background: var(--cream); }
+.concert.is-past { opacity: .66; background: var(--page-deep); }
 .concert.is-past:hover { opacity: 1; box-shadow: var(--shadow-md); }
 .concert.is-past .concert-date { background: #8d837b; }
 .concert.is-past .concert-date .mon { color: #efeae2; }
@@ -212,8 +214,8 @@ h3 { font-size: 1.45rem; }
 .concert-empty .eyebrow { display: flex; }
 
 /* ---------- Sections w/ tone ---------- */
-.tone-cream { background: var(--cream); }
-.tone-paper { background: var(--paper); }
+.tone-cream { background: var(--page-deep); }
+.tone-paper { background: var(--page); }
 .tone-navy  { background: var(--navy); color: var(--cream); }
 .tone-navy h1, .tone-navy h2, .tone-navy h3 { color: var(--cream); }
 .tone-navy .lead { color: rgba(247,244,236,.82); }
