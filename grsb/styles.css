@@ -459,8 +459,8 @@ p a, .person a { overflow-wrap: anywhere; }
   ::view-transition-old(root),
   ::view-transition-new(root) { animation-duration: .2s; }
 
-  /* home headline: once per visit (index.html adds .first-visit) */
-  .first-visit .hero-inner { animation: hero-in .4s ease-out both; }
+  /* home headline: each time a visitor arrives on the home page */
+  .hero-inner { animation: hero-in .4s ease-out both; }
   @keyframes hero-in { from { opacity: 0; transform: translateY(8px); } }
 
   /* concert programs: ease open, and closed where the browser can */
